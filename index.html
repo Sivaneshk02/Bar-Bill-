@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Inventory & Billing System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div id="commonTitle" style="text-align:center; font-size:14px; color:#feef1b;">Sri Irusayee Amman Thunai</div>
+            <h1 id="appTitle">Bar Inventory & Billing System</h1>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="billing">Billing</button>
+            <button class="nav-tab" data-section="rates">Rates</button>
+            <button class="nav-tab" data-section="history">History</button>
+            <button class="nav-tab" data-section="reports">Reports</button>
+        </nav>
+
+        <!-- Billing Section -->
+        <section id="billing" class="section active">
+            <div class="billing-header">
+                <div class="select-group">
+                    <label for="groupSelect">Group:</label>
+                    <select id="groupSelect" class="select-input">
+                        <option value="">Select Group</option>
+                    </select>
+                </div>
+                <div class="select-bar">
+                    <label for="barSelect">Bar:</label>
+                    <select id="barSelect" class="select-input">
+                        <option value="">Select Bar</option>
+                    </select>
+                </div>
+                <div class="select-company">
+                    <label for="companySelect">Company:</label>
+                    <select id="companySelect" class="select-input">
+                        <option value="Irusappan Enterprises">Irusappan Enterprises</option>
+                        <option value="Chitra Agency">Chitra Agency</option>
+                    </select>
+                </div>
+                <div class="datetime-display">
+                    <div id="currentDate"></div>
+                    <div id="currentTime"></div>
+                </div>
+            </div>
+
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items will be dynamically generated -->
+            </div>
+
+            <div class="billing-footer">
+                <div class="total-display">
+                    <strong>Grand Total: <span id="grandTotal">₹0.00</span></strong>
+                </div>
+                <div class="action-buttons">
+                    <button id="saveTransaction" class="btn btn-primary">Save Transaction</button>
+                    <button id="clearForm" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rates Section -->
+        <section id="rates" class="section">
+            <div class="rates-tabs">
+                <button class="rate-tab active" data-rate-tab="group">Group Rates</button>
+                <button class="rate-tab" data-rate-tab="bar">Individual Bar Rates</button>
+            </div>
+
+            <div id="groupRates" class="rate-content active">
+                <h2>Group Rates</h2>
+                <div class="rate-instructions">
+                    <p>Set rates for groups. These rates will apply to all bars in the group unless an individual bar rate is set.</p>
+                </div>
+                <div id="groupRatesTable"></div>
+            </div>
+
+            <div id="barRates" class="rate-content">
+                <h2>Individual Bar Rates</h2>
+                <div class="rate-instructions">
+                    <p>Set rates for specific bars. These rates override group rates.</p>
+                </div>
+                <div class="rate-bar-selector">
+                    <label for="barRateSelect">Select Bar:</label>
+                    <select id="barRateSelect" class="select-input">
+                        <option value="">Select Bar</option>
+                    </select>
+                </div>
+                <div id="barRatesTable"></div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <h2>Transaction History</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filterDateFrom">From Date:</label>
+                    <input type="date" id="filterDateFrom" class="input-field">
+                </div>
+                <div class="filter-group">
+                    <label for="filterDateTo">To Date:</label>
+                    <input type="date" id="filterDateTo" class="input-field">
+                </div>
+                <div class="filter-group">
+                    <label for="filterBar">Bar:</label>
+                    <select id="filterBar" class="select-input">
+                        <option value="">All Bars</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterGroup">Group:</label>
+                    <select id="filterGroup" class="select-input">
+                        <option value="">All Groups</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterMonth">Month:</label>
+                    <input type="month" id="filterMonth" class="input-field">
+                </div>
+                <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                <button id="clearFilters" class="btn btn-secondary">Clear</button>
+                <button id="deleteSelected" class="btn btn-danger" style="margin-left: auto;">Delete Selected</button>
+            </div>
+            <div id="transactionsList" class="transactions-list"></div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <h2>Monthly Reports</h2>
+            <div class="report-selector">
+                <label for="reportMonth">Select Month:</label>
+                <input type="month" id="reportMonth" class="input-field">
+                <button id="generateReport" class="btn btn-primary">Generate Report</button>
+                <button id="downloadReport" class="btn btn-secondary" style="display:none;">Download Report</button>
+            </div>
+            <div class="report-selector" style="margin-top: 16px;">
+                <label for="reportBarSelect">Per-Bar Bill:</label>
+                <select id="reportBarSelect" class="select-input">
+                    <option value="">Select Bar</option>
+                </select>
+                <button id="generateBarBill" class="btn btn-primary">Generate Bar Bill</button>
+                <button id="downloadBarBill" class="btn btn-secondary" style="display:none;">Download PDF</button>
+                <button id="shareBarBill" class="btn btn-success" style="display:none;">Share via WhatsApp</button>
+            </div>
+            <div id="reportResults"></div>
+            <div id="barBillPreview" style="margin-top: 20px;"></div>
+        </section>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="transactionDetails"></div>
+            <div class="modal-actions">
+                <button id="shareWhatsApp" class="btn btn-success">Share via WhatsApp</button>
+                <button id="downloadBill" class="btn btn-primary">Download Bill</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/groups.js"></script>
+    <script src="js/rates.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
